@@ -6,7 +6,7 @@
 <div class="instrument">
 <div class="dial"><div class="dial-head"><h2>集中デスク</h2><button type="button" id="adjustFocus" class="smallbtn" aria-label="時間・作業名を設定"><span class="focus-settings-prefix">時間・作業名を</span>設定</button></div><canvas id="orbit" aria-hidden="true"></canvas><div class="focus-copy"><span id="focusLabel">集中タイマー</span><b id="focusDigits">—</b></div><div class="dial-copy"><span id="dialLabel"></span><div class="dial-number"><b id="dialValue"></b><span id="dialUnit"></span></div><button id="quickFocus" type="button">25分集中する</button></div>
 <div class="day-ruler" role="img" aria-label="日本時間の一日の経過"><div class="ruler-line"><i></i></div><div class="ruler-ticks"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div></div></div>
-<div class="side-stack"><div class="event-card event-info"><h2>次の予定</h2><div id="event"></div><div id="weekDates" class="week-dates" aria-label="今週の日付"></div></div>
+<div class="side-stack"><section class="progress-panel" aria-labelledby="progressTitle"><div class="progress-head"><h2 id="progressTitle">もちの進捗</h2><button class="smallbtn" id="progressReload">更新</button></div><div id="progressRows" aria-live="polite"></div><p id="progressStatus" role="status"></p></section>
 <section class="card tasks-card"><div class="row"><h2><i data-icon="check"></i>今日のタスク</h2><button id="allTasks" class="smallbtn">一覧</button></div><div id="tasks"></div><button id="addFirstTask" class="smallbtn" hidden>タスクを追加</button></section></div></div>
 <section class="focus-bar" aria-label="集中タイマー">
 <details id="focusSettings"><summary>集中の設定</summary><form id="focusForm"><label>何をする？<input id="focusTitle" maxlength="180" autocomplete="off" placeholder="集中する作業"></label>
@@ -16,7 +16,7 @@
 <p id="focusNotice" role="status"></p></section>
 <div class="day-strip"><section class="card trend-card"><div class="row"><h2>完了タスクの推移</h2><small>直近7日間</small></div><div class="trend-data" id="trendMetric"></div><div id="trend"></div></section><section class="card timeline"><h2>今日の予定</h2><div id="timeline"></div></section><section class="card breakdown"><div class="row"><h2>今日の時間配分</h2><small>予定ベース</small></div><div id="allocation"></div></section></div>
 <div class="summary-row"><section class="recap"><div><h2>今日の集中記録</h2><small id="recapDate"></small></div><dl><div><dt>集中時間</dt><dd id="recapMinutes">0分</dd></div><div><dt>セッション</dt><dd id="recapSessions">0回</dd></div><div><dt>完了タスク</dt><dd id="recapTasks">—</dd></div></dl><button id="saveRecap" class="smallbtn">画像を保存</button><span id="exportStatus" role="status"></span></section>
-<section class="progress-panel" aria-labelledby="progressTitle"><div class="progress-head"><h2 id="progressTitle">もちの進捗</h2><button class="smallbtn" id="progressReload">更新</button></div><div id="progressRows" aria-live="polite"></div><p id="progressStatus" role="status"></p></section>
+<div class="event-card event-info"><h2>次の予定</h2><div id="event"></div><div id="weekDates" class="week-dates" aria-label="今週の日付"></div></div>
 </div><section class="card music-card" id="musicCard" aria-labelledby="musicTitle">
 <div class="music-bar record-bar">
 <button type="button" class="record-disc" id="recordLink" aria-label="曲を選ぶ"><span class="record-label"><img id="recordCover" alt="" hidden></span></button>
