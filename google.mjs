@@ -165,3 +165,23 @@ export const insertTask = (list, task) => {
   const { account, id } = splitTagged(list);
   return request(account, TASK + "/lists/" + encodeURIComponent(id) + "/tasks", { method: "POST", body: JSON.stringify(task) });
 };
+
+// 開いたときに、許可済みアカウントへ自動でつなぎ直す（2026-12-15）
+export async function reconnectSaved() {
+  const targets = connectedEmails();
+  if (!targets.length) return false;
+  let id = localStorage.getItem("desk-client-id") || "";
+  if (!id) {
+    try { id = (await (await fetch("./api/config", { cache: "no-store" })).json()).googleClientId || ""; } catch {}
+    if (id) localStorage.setItem("desk-client-id", id);
+  }
+  if (!id) return false;
+  await loadGoogle();
+  let ok = false;
+  for (const account of targets) {
+    const t = tokens.get(account.email);
+    if (t && Date.now() < t.expires - 60000) { ok = true; continue; }
+    try { await requestToken(id, account, ""); ok = true; } catch {}
+  }
+  return ok;
+}
