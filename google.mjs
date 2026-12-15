@@ -14,6 +14,8 @@ export const ACCOUNTS = [
   { email: "uedaclinic.yamatotakada@gmail.com", label: "クリニック" },
 ];
 const tokens = new Map();
+try { for (const [k, v] of Object.entries(JSON.parse(sessionStorage.getItem("desk-tokens") || "{}"))) if (Date.now() < v.expires) tokens.set(k, v); } catch {}
+const saveTokens = () => { try { sessionStorage.setItem("desk-tokens", JSON.stringify(Object.fromEntries(tokens))); } catch {} };
 let loading;
 const connectedEmails = () => {
   try {
@@ -56,7 +58,7 @@ function requestToken(id, account, prompt) {
         if (r.error || !api.hasGrantedAllScopes(r, ...scopes)) {
           reject(new Error(account.label + "：カレンダーの参照とタスクの更新の両方を許可してください。")); return;
         }
-        tokens.set(account.email, { token: r.access_token, expires: Date.now() + Number(r.expires_in) * 1000 });
+        tokens.set(account.email, { token: r.access_token, expires: Date.now() + Number(r.expires_in) * 1000 }); saveTokens();
         markConnected(account.email);
         resolve(account);
       },
@@ -166,22 +168,37 @@ export const insertTask = (list, task) => {
   return request(account, TASK + "/lists/" + encodeURIComponent(id) + "/tasks", { method: "POST", body: JSON.stringify(task) });
 };
 
-// 開いたときに、許可済みアカウントへ自動でつなぎ直す（2026-12-15）
+// 開いたときに、許可済みアカウントへ自動でつなぎ直す（リダイレクト方式、2026-12-15）
+// Safariは操作なしのポップアップを止めるため、prompt=noneのリダイレクトで順に取得する。
+const REDIRECT = location.origin + location.pathname;
+function parseReturn() {
+  if (!location.hash.includes("access_token") && !location.hash.includes("error")) return false;
+  const q = new URLSearchParams(location.hash.slice(1));
+  const email = q.get("state") || "";
+  if (q.get("access_token") && ACCOUNTS.some((a) => a.email === email)) {
+    tokens.set(email, { token: q.get("access_token"), expires: Date.now() + Number(q.get("expires_in") || 3600) * 1000 });
+    saveTokens(); markConnected(email);
+  }
+  history.replaceState(null, "", location.pathname + location.search);
+  return true;
+}
 export async function reconnectSaved() {
-  const targets = connectedEmails();
-  if (!targets.length) return false;
+  const returned = parseReturn();
+  const targets = connectedEmails().filter((a) => { const t = tokens.get(a.email); return !(t && Date.now() < t.expires - 60000); });
+  if (!targets.length) { sessionStorage.removeItem("desk-auto"); return signedIn(); }
+  if (!returned && sessionStorage.getItem("desk-auto")) return signedIn(); // 失敗時のループ防止
   let id = localStorage.getItem("desk-client-id") || "";
   if (!id) {
     try { id = (await (await fetch("./api/config", { cache: "no-store" })).json()).googleClientId || ""; } catch {}
     if (id) localStorage.setItem("desk-client-id", id);
   }
-  if (!id) return false;
-  await loadGoogle();
-  let ok = false;
-  for (const account of targets) {
-    const t = tokens.get(account.email);
-    if (t && Date.now() < t.expires - 60000) { ok = true; continue; }
-    try { await requestToken(id, account, ""); ok = true; } catch {}
-  }
-  return ok;
+  if (!id) return signedIn();
+  sessionStorage.setItem("desk-auto", "1");
+  const a = targets[0];
+  const url = "https://accounts.google.com/o/oauth2/v2/auth?" + new URLSearchParams({
+    client_id: id, redirect_uri: REDIRECT, response_type: "token",
+    scope: scopes.join(" "), hint: a.email, login_hint: a.email, prompt: "none", state: a.email,
+  });
+  location.href = url;
+  return true;
 }
