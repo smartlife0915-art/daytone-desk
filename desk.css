@@ -348,3 +348,10 @@ main > .music-card { border-radius: 15px; }
     [data-hide-graph="yes"] .timeline #timeline { grid-template-columns: 1fr; }
   }
 }
+
+/* もちの進捗を見やすく（2026-12-15） */
+.summary-row{grid-template-columns:minmax(0,.8fr) minmax(0,1.7fr)}
+#progressRows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 22px;align-content:start}
+.progress-row h3{font-size:1rem}
+.progress-row p{font-size:.92rem;line-height:1.55}
+@media(max-width:760px){#progressRows{grid-template-columns:1fr}}
