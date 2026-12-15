@@ -178,13 +178,18 @@ function parseReturn() {
   if (q.get("access_token") && ACCOUNTS.some((a) => a.email === email)) {
     tokens.set(email, { token: q.get("access_token"), expires: Date.now() + Number(q.get("expires_in") || 3600) * 1000 });
     saveTokens(); markConnected(email);
+  } else if (email) {
+    const failed = new Set(JSON.parse(sessionStorage.getItem("desk-auto-failed") || "[]"));
+    failed.add(email);
+    sessionStorage.setItem("desk-auto-failed", JSON.stringify([...failed]));
   }
   history.replaceState(null, "", location.pathname + location.search);
   return true;
 }
 export async function reconnectSaved() {
   const returned = parseReturn();
-  const targets = connectedEmails().filter((a) => { const t = tokens.get(a.email); return !(t && Date.now() < t.expires - 60000); });
+  const failed = new Set(JSON.parse(sessionStorage.getItem("desk-auto-failed") || "[]"));
+  const targets = connectedEmails().filter((a) => { const t = tokens.get(a.email); return !failed.has(a.email) && !(t && Date.now() < t.expires - 60000); });
   if (!targets.length) { sessionStorage.removeItem("desk-auto"); return signedIn(); }
   if (!returned && sessionStorage.getItem("desk-auto")) return signedIn(); // 失敗時のループ防止
   let id = localStorage.getItem("desk-client-id") || "";
@@ -200,5 +205,5 @@ export async function reconnectSaved() {
     scope: scopes.join(" "), hint: a.email, login_hint: a.email, prompt: "none", state: a.email,
   });
   location.href = url;
-  return true;
+  return "redirect";
 }

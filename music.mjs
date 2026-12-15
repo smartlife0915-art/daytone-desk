@@ -1,6 +1,6 @@
 import {ownerSetup,siteConfig} from "./config.mjs";
 import {parseMusicLink} from "./music-links.mjs";
-import {loadGoogle} from "./google.mjs?v=3";
+import {loadGoogle} from "./google.mjs?v=4";
 
 const $=id=>document.getElementById(id);
 const message=text=>{ $("musicStatus").textContent=text; };
