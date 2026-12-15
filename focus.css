@@ -1,0 +1,43 @@
+[hidden]{display:none!important}
+main{-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+body::before{background:linear-gradient(125deg,#fafaf7a6,#eeefea75),url("./concrete.webp") center/cover,#dedfd9}
+.head-tools{flex-wrap:wrap;justify-content:flex-end;gap:8px}
+.focus-bar,.recap{border-block:1px solid var(--line);padding:13px 0}
+.focus-bar{margin:0 0 15px}.focus-bar form,#activeFocus,.recap,.recap dl{display:flex;align-items:center;gap:16px}
+.focus-bar label{display:grid;gap:4px;color:var(--muted);font-size:.75rem}
+.focus-bar label:first-child{flex:1}.focus-bar input,.focus-bar select{width:100%;min-height:40px;background:#ffffff09;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:.91rem}
+.focus-bar option{background:#262926;color:#fff}.focus-primary{align-self:end;background:#e5e9e2;color:#242922;min-height:40px;padding:6px 19px;font-size:.87rem;font-weight:600}
+.focus-primary:hover{background:#fff;color:#181b18}#activeFocus{justify-content:space-between;min-height:54px}
+#activeTitle{margin:2px 0;font-size:1rem;overflow-wrap:anywhere}#focusNotice,#exportStatus{font-size:.78rem;color:var(--muted);margin:4px 0 0}
+#focusNotice:empty,#exportStatus:empty{display:none}
+.task-focus{font-size:.72rem;padding:3px 9px;min-height:32px}
+.focus-copy{position:absolute;inset:0;align-items:center;justify-content:center;flex-direction:column;pointer-events:none;display:none}
+#focusLabel{font-size:.76rem;letter-spacing:.16em}#focusDigits{font:300 clamp(1.85rem,4.1vw,4rem)/1.3 -apple-system,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.055em}
+[data-focusing] .focus-copy,[data-privacy="on"] .focus-copy{display:flex}
+[data-focusing] .dial-copy,[data-privacy="on"] .dial-copy{display:none}
+.recap{flex-wrap:wrap;border-top:0}.recap h2{font-size:.93rem}.recap dl{margin:0 auto 0 10px;gap:clamp(14px,3vw,52px)}
+.recap dt{font-size:.71rem;color:var(--muted)}.recap dd{margin:0;font-size:1.13rem;font-variant-numeric:tabular-nums}
+#viewDialog fieldset{margin:22px 0 12px;border:0;padding:0}#viewDialog legend{font-size:.85rem;margin-bottom:8px}
+.swatches{display:flex;gap:7px;flex-wrap:wrap}.swatches button{border:1px solid #747870;padding:10px;font-size:.8rem;color:#e7e9e3}
+.swatches button[aria-pressed="true"]{background:#e5e8de;color:#222620}.checkline{display:flex;align-items:center;gap:9px;padding:9px 0;font-size:.88rem}.checkline input{width:19px;height:19px}
+[data-clock-size="large"] #clock{font-size:clamp(3.4rem,6vw,6rem)}
+[data-hide-graph="yes"] .trend-card,[data-hide-progress="yes"] .progress-panel{display:none}
+[data-theme="smoke"] main{background:linear-gradient(120deg,#12171be8,#262d32df 58%,#121719f2)}
+[data-theme="glass"] main{color-scheme:light;--ink:#202723;--muted:#515c54;--line:#26322c35;--blue:#254639;color:var(--ink);background:linear-gradient(125deg,#fffffff0,#f0f3eddf 57%,#e8ede7e0)}
+[data-theme="glass"] main :is(#clock,#date,#weather,.clock-caption small,.statusbar,.statusbar #feedback,.event-info h2,.card h2,.event-name,.event-name time,.moment,.moment time,.legendrow b,.progress-next,.progress-state,.progress-row time,#progressStatus,nav button,nav i,.trend-data,.tip,.accent,.meta,.empty){color:var(--ink)}
+[data-theme="glass"] main :is(.smallbtn,.pill,.focus-primary){color:#253029;background:#e3e9e1;border-color:#a2ada4}
+[data-theme="glass"] :is(.day-strip,.breakdown,.progress-panel,header,.item,.side-stack .trend-card,.event-foot){border-color:#26322c35}
+[data-theme="glass"] .dial{color:#f6f7f1;background:radial-gradient(closest-side,#333a36 0%,#232924 89%,transparent 100%)}
+[data-theme="glass"] .legendrow .dot{outline:1px solid #707b72}
+[data-theme="glass"] .graphsvg text{fill:#465048}[data-theme="glass"] .graphsvg polyline,[data-theme="glass"] .graphsvg circle{stroke:#46554a}
+[data-theme="glass"] .music-card{color:#e6eae2;background:linear-gradient(125deg,#343b37ee,#222925ef)}[data-theme="glass"] .music-card .music-title h2{color:#e6eae2}
+[data-theme="glass"] .focus-bar :is(input,select){color:var(--ink);background:#f6f8f3}
+[data-theme="glass"] main button:focus-visible{outline-color:#3a5646}
+[data-privacy="on"] main > :not(header):not(.instrument):not(.music-card),
+[data-privacy="on"] .instrument > :not(.dial),[data-privacy="on"] .head-tools > :not(#privacy),
+[data-privacy="on"] #musicPanel,[data-privacy="on"] #musicCaption,[data-privacy="on"] #musicToggle{display:none!important}
+[data-privacy="on"] .instrument{display:grid;grid-template-columns:minmax(0,550px);justify-content:center;margin:15px auto}
+[data-privacy="on"] main{max-width:1080px}[data-privacy="on"] .dial{max-height:56vh}
+@media(max-width:700px){.focus-bar form{flex-wrap:wrap;gap:9px}.focus-bar label:first-child{min-width:42%}.focus-bar .focus-primary{flex-grow:1}.head-tools{gap:3px}.head-tools button{font-size:.72rem;padding-inline:8px}.recap{gap:8px}.recap dl{gap:14px;margin-left:0}.recap .smallbtn{margin-left:auto}}
+@media(max-width:440px){.head-tools{max-width:54%}.focus-bar form>label{min-width:36%}.focus-bar form>button{width:100%}.recap dl{width:100%;justify-content:space-between;order:2}.recap #exportStatus{order:3}}
+@media(prefers-reduced-transparency:reduce){main{backdrop-filter:none;-webkit-backdrop-filter:none}}
