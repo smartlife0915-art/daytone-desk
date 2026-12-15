@@ -89,7 +89,7 @@ async function settings(){
   const needsSetup=!clientId;
   const link=(path,label)=>'<a data-cloud="'+path+'" href="https://console.cloud.google.com/'+path+'" rel="noopener" target="_blank">'+label+' ↗</a>';
   openModal("Google連携",`
-    <p class="setup-intro">普段使っているGoogleアカウントの予定を表示し、同じアカウントのタスクを追加・完了できます。</p>
+    <p class="setup-intro">4つのGoogleアカウント（メイン／iaorana／NIKKE／クリニック）の予定とタスクをまとめて表示します。下のボタンを押すたびに1アカウントずつ接続します。</p><p id="accountState" class="setup-intro"></p>
     <details id="setup" ${needsSetup?"open":""}><summary>初回のGoogle Cloud設定</summary>
     <ol class="setup-steps">
     <li><b>プロジェクトを作成</b><p>仕事用アカウントで「DAYTONE」を作成するか、使用するプロジェクトを選びます。</p>${link("projectcreate","プロジェクトを作成")}<label class="field">プロジェクトID（任意）<input id="projectId" spellcheck="false" autocapitalize="none" placeholder="例：work-desk-123456"></label><small>入力すると、下の設定リンクに反映します。</small></li>
@@ -103,6 +103,7 @@ async function settings(){
     <button class="primaryaction" id="startGoogle">Googleアカウントを接続</button>
     <details><summary>端末に保存したタスク</summary><button class="secondary" id="local">この端末のタスクを開く</button></details>`);
   const dialogBody=$("body"), status=$("modalStatus"), projectInput=$("projectId"), button=$("startGoogle");
+  {const el=$("accountState");if(el)el.textContent=G.accountsState().map(a=>(a.connected?"✓ ":"・")+a.label).join("　");const done=G.accountsState().filter(a=>a.connected).length;if(done>0&&done<4)button.textContent="次のアカウントを接続（"+done+"/4）";}
   const isCurrent=()=>modal==="Google連携"&&dialogBody.contains(button);
   $("origin").textContent=location.origin;
   $("copyOrigin").onclick=async()=>{
@@ -138,7 +139,11 @@ async function settings(){
     const blockCancel=e=>e.preventDefault();$("dialog").addEventListener("cancel",blockCancel);
     try{
       await G.authorize(id);
-      localStorage.setItem("desk-mode","google");localStorage.setItem("desk-show-demo","off");personalMode=mode="google";version++;data=empty();errors={};refreshed={};busy=false;
+      localStorage.setItem("desk-mode","google");localStorage.setItem("desk-show-demo","off");personalMode=mode="google";
+      const state=G.accountsState(),done=state.filter(a=>a.connected).length;
+      const el=$("accountState");if(el)el.textContent=state.map(a=>(a.connected?"✓ ":"・")+a.label).join("　");
+      if(done<state.length){if(isCurrent())status.textContent=done+"/"+state.length+" アカウント接続済み。もう一度ボタンを押して次を接続してください。";button.textContent="次のアカウントを接続（"+done+"/"+state.length+"）";return}
+      version++;data=empty();errors={};refreshed={};busy=false;
       closeModal();await sync();
     }catch(e){if(isCurrent())status.textContent=e.message}
     finally{button.disabled=false;if(isCurrent())$("local").disabled=false;$("close").disabled=false;$("dialog").removeEventListener("cancel",blockCancel)}
